@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Market | Cloud & Persistent Ecosystem</title>
+    <style>
+        :root {
+            --bg-main: #060814;
+            --bg-card: #0f1322;
+            --bg-input: #171d34;
+            --border-color: #222b49;
+            --accent-green: #10b981;
+            --accent-green-hover: #059669;
+            --accent-blue: #3b82f6;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { background-color: var(--bg-main); color: var(--text-primary); min-height: 100vh; }
+        .hidden { display: none !important; }
+
+        header { 
+            background-color: rgba(15, 19, 34, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky; top: 0; z-index: 1000; 
+        }
+        .navbar { display: flex; align-items: center; justify-content: space-between; max-width: 1200px; margin: 0 auto; padding: 15px 20px; flex-wrap: wrap; gap: 10px; }
+        .logo { font-size: 24px; font-weight: 800; color: #fff; text-decoration: none; cursor: pointer; letter-spacing: 1.5px; }
+        .logo span { color: var(--accent-green); }
+
+        .search-bar { display: flex; flex: 1; max-width: 400px; margin: 0 10px; }
+        .search-bar input { 
+            width: 100%; padding: 9px 15px; border: 1px solid var(--border-color); border-radius: 30px 0 0 30px; 
+            background-color: var(--bg-input); color: white; outline: none; font-size: 14px;
+        }
+        .search-bar button { 
+            background-color: var(--accent-green); border: none; padding: 0 20px; border-radius: 0 30px 30px 0; 
+            color: #060814; font-weight: 700; cursor: pointer;
+        }
+
+        .nav-tools { display: flex; align-items: center; gap: 12px; }
+        .btn-nav { color: var(--text-primary); cursor: pointer; background: var(--bg-card); padding: 9px 15px; border-radius: 20px; border: 1px solid var(--border-color); font-size: 13px; font-weight: 600; text-decoration: none; }
+        .btn-nav:hover { border-color: var(--accent-green); }
+        .user-tag { font-size: 13px; color: var(--accent-green); font-weight: 600; }
+
+        main { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        
+        .section-title { font-size: 24px; font-weight: 700; margin: 40px 0 20px; display: flex; align-items: center; gap: 12px; color: #fff; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+        .section-title::before { content: ''; width: 6px; height: 26px; background-color: var(--accent-green); border-radius: 4px; }
+        
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 25px; margin-bottom: 20px; }
+        
+        .product-card { 
+            background: var(--bg-card); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; 
+            justify-content: space-between; border: 1px solid var(--border-color); transition: transform 0.3s;
+        }
+        .product-card:hover { transform: translateY(-5px); border-color: var(--accent-green); }
+        .product-img-box { width: 100%; height: 200px; border-radius: 12px; overflow: hidden; background: #171d34; position: relative; cursor: pointer; }
+        .product-img-box img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .product-card h4 { margin: 15px 0 8px 0; font-size: 15px; font-weight: 600; color: #fff; line-height: 1.3; }
+        .product-desc-short { font-size: 13px; color: var(--text-secondary); margin-bottom: 15px; line-height: 1.4; height: 38px; overflow: hidden; }
+        .price { font-size: 19px; font-weight: 700; color: #ffffff; margin-bottom: 15px; }
+        
+        .btn-add { background: var(--bg-input); color: white; border: 1px solid var(--border-color); border-radius: 10px; padding: 11px; cursor: pointer; width: 100%; font-weight: 600; transition: all 0.2s; }
+        .btn-add:hover { background: var(--accent-green); color: #060814; }
+
+        .form-box { background: var(--bg-card); padding: 35px; border-radius: 20px; border: 1px solid var(--border-color); max-width: 450px; margin: 40px auto; }
+        .form-box h2 { font-size: 24px; color: #fff; margin-bottom: 20px; font-weight: 700; text-align: center; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-size: 13px; color: var(--text-secondary); margin-bottom: 7px; font-weight: 600; }
+        .form-group input, .form-group select, .form-group textarea { 
+            width: 100%; padding: 12px; background: var(--bg-input); border: 1px solid var(--border-color); 
+            border-radius: 10px; color: white; outline: none; font-size: 14px;
+        }
+        .form-group input:focus { border-color: var(--accent-blue); }
+        .btn-submit { background: var(--accent-green); color: #060814; width: 100%; padding: 13px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; margin-top: 10px; font-size: 14px; }
+        .btn-submit:hover { background: var(--accent-green-hover); }
+        .form-footer { margin-top: 15px; text-align: center; font-size: 13px; color: var(--text-secondary); }
+        .form-footer a { color: var(--accent-green); text-decoration: none; cursor: pointer; }
+
+        .btn-back-container { margin-bottom: 25px; }
+        .btn-back { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-primary); font-weight: 600; cursor: pointer; padding: 10px 20px; border-radius: 30px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+        .btn-back:hover { color: var(--accent-green); border-color: var(--accent-green); }
+        
+        .detail-container { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; background: var(--bg-card); padding: 40px; border-radius: 20px; border: 1px solid var(--border-color); }
+        @media(max-width: 768px) { .detail-container { grid-template-columns: 1fr; } }
+        .detail-img img { width: 100%; height: 400px; object-fit: cover; border-radius: 14px; border: 1px solid var(--border-color); }
+        .detail-info h2 { font-size: 30px; color: white; margin-bottom: 10px; font-weight: 800; }
+        .detail-meta { display: flex; gap: 15px; margin-bottom: 20px; font-size: 13px; color: var(--text-secondary); }
+        .detail-price-box { background: var(--bg-input); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 25px; }
+        .detail-price { font-size: 30px; font-weight: 800; color: #fff; }
+        
+        .cart-box { background: var(--bg-card); padding: 30px; border-radius: 20px; border: 1px solid var(--border-color); max-width: 700px; margin: 0 auto; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--border-color); }
+        .cart-item-info { display: flex; flex-direction: column; }
+        .btn-remove { background: none; border: none; color: #ef4444; cursor: pointer; font-size: 13px; margin-top: 5px; font-weight: 600; }
+
+        .ticket-box { background: #fff; color: #000; padding: 30px; border-radius: 10px; max-width: 400px; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.5); font-family: 'Courier New', Courier, monospace; }
+        .ticket-box h2 { text-align: center; font-size: 20px; margin-bottom: 5px; font-weight: bold; }
+        .ticket-box p { font-size: 12px; text-align: center; margin-bottom: 15px; }
+        .ticket-divider { border-top: 1px dashed #000; margin: 15px 0; }
+        .ticket-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+        .ticket-total { font-size: 16px; font-weight: bold; display: flex; justify-content: space-between; margin-top: 15px; }
+        
+        .admin-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; }
+        @media(max-width: 900px) { .admin-grid { grid-template-columns: 1fr; } }
+        .metrics-container { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
+        .metric-card { background: var(--bg-input); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color); text-align: center; }
+        .metric-card h3 { font-size: 14px; color: var(--text-secondary); margin-bottom: 5px; }
+        .metric-card p { font-size: 24px; font-weight: 700; color: #fff; }
+        .table-container { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; }
+        .admin-table { width: 100%; border-collapse: collapse; text-align: left; }
+        .admin-table th, .admin-table td { padding: 12px 15px; font-size: 13px; border-bottom: 1px solid var(--border-color); }
+        .admin-table th { background: var(--bg-input); color: #fff; }
+
+        @media print {
+            body * { visibility: hidden; background: transparent !important; color: #000 !important; }
+            #sec-receipt, #sec-receipt * { visibility: visible; }
+            #sec-receipt { position: absolute; left: 0; top: 0; width: 100%; }
+            .btn-back-container, .btn-submit { display: none !important; }
+            .ticket-box { box-shadow: none; border: none; padding: 0; margin: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <a onclick="showSection('home')" class="logo">NEXUS<span>MARKET</span></a>
+            <div class="search-bar"><input type="text" id="input-busqueda" placeholder="Buscar producto real..."><button onclick="buscarProductos()">Buscar</button></div>
+            <div class="nav-tools">
+                <span id="user-display" class="user-tag hidden">Hola, <span id="user-name-tag"></span></span>
+                <button class="btn-nav" id="nav-btn-home" onclick="showSection('home')">🏠 Tienda</button>
+                <button class="btn-nav" id="nav-btn-login" onclick="showSection('login')">🔑 Entrar</button>
+                <button class="btn-nav id-admin hidden" id="nav-btn-admin" onclick="showSection('admin')">⚙️ Panel Admin</button>
+                <button class="btn-nav" onclick="showSection('cart')">🛒 Carrito (<span id="cart-count">0</span>)</button>
+                <button class="btn-nav hidden" id="nav-btn-logout" onclick="cerrarSesion()">Salir</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div id="sec-home">
+            <h3 class="section-title">📱 Apartado: Teléfonos Inteligentes</h3>
+            <div class="products-grid" id="grid-telefonos"></div>
+
+            <h3 class="section-title">🎧 Apartado: Audífonos & Audio Premium</h3>
+            <div class="products-grid" id="grid-audifonos"></div>
+
+            <h3 class="section-title">✨ Apartado: Alta Perfumería & Fragancias</h3>
+            <div class="products-grid" id="grid-perfumes"></div>
+
+            <h3 class="section-title">💻 Apartado: Laptops & Cómputo</h3>
+            <div class="products-grid" id="grid-laptops"></div>
+        </div>
+
+        <div id="sec-login" class="hidden">
+            <div class="form-box">
+                <h2>Iniciar Sesión</h2>
+                <form onsubmit="procesarLogin(event)">
+                    <div class="form-group"><label>Correo Electrónico</label><input type="email" id="login-email" required value="admin@nexus.com"></div>
+                    <div class="form-group"><label>Contraseña</label><input type="password" id="login-pass" required value="admin123"></div>
+                    <button type="submit" class="btn-submit">Ingresar a la Cuenta</button>
+                </form>
+                <div class="form-footer">¿No tienes cuenta? <a onclick="showSection('register')">Regístrate aquí</a></div>
+            </div>
+        </div>
+
+        <div id="sec-register" class="hidden">
+            <div class="form-box">
+                <h2>Crear Cuenta</h2>
+                <form onsubmit="procesarRegistro(event)">
+                    <div class="form-group"><label>Nombre Completo</label><input type="text" id="reg-name" required placeholder="Ej. Juan Pérez"></div>
+                    <div class="form-group"><label>Correo Electrónico</label><input type="email" id="reg-email" required placeholder="correo@ejemplo.com"></div>
+                    <div class="form-group"><label>Contraseña</label><input type="password" id="reg-pass" required placeholder="Mínimo 6 caracteres"></div>
+                    <button type="submit" class="btn-submit">Registrarme</button>
+                </form>
+                <div class="form-footer">¿Ya tienes cuenta? <a onclick="showSection('login')">Inicia sesión</a></div>
+            </div>
+        </div>
+
+        <div id="sec-detail" class="hidden">
+            <div class="btn-back-container"><button class="btn-back" onclick="showSection('home')">← Volver al Catálogo</button></div>
+            <div class="detail-container" id="detail-content"></div>
+        </div>
+
+        <div id="sec-cart" class="hidden">
+            <div class="btn-back-container"><button class="btn-back" onclick="showSection('home')">← Continuar Comprando</button></div>
+            <div class="cart-box">
+                <h2>Tu Lista de Compras</h2><br>
+                <div id="cart-items-list"></div>
+                <h3 style="text-align: right; margin: 20px 0;" id="cart-total-price">Total: $0.00</h3>
+                <button class="btn-submit" id="btn-proceder-pago" onclick="procederAlPago()" style="background: var(--accent-blue); color:#fff;">Proceder al Pago Seguro</button>
+            </div>
+        </div>
+
+        <div id="sec-checkout" class="hidden">
+            <div class="btn-back-container"><button class="btn-back" onclick="showSection('cart')">← Regresar al Carrito</button></div>
+            <div class="form-box" style="max-width: 500px;">
+                <h2>Pago Seguro con Tarjeta</h2>
+                <form onsubmit="procesarPago(event)">
+                    <div class="form-group"><label>Titular de la Tarjeta</label><input type="text" required placeholder="Nombre de la tarjeta"></div>
+                    <div class="form-group"><label>Número de Tarjeta</label><input type="text" maxlength="16" pattern="\d{16}" required placeholder="16 dígitos continuos"></div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                        <div class="form-group"><label>Expiración (MM/AA)</label><input type="text" placeholder="12/28" pattern="\d{2}/\d{2}" required></div>
+                        <div class="form-group"><label>Código CVC/CVV</label><input type="password" maxlength="3" pattern="\d{3}" required placeholder="3 dígitos traseros"></div>
+                    </div>
+                    <h3 style="margin: 15px 0; text-align:center;" id="checkout-total">Total a Pagar: $0.00</h3>
+                    <button type="submit" class="btn-submit">Finalizar y Pagar Orden</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="sec-receipt" class="hidden">
+            <div class="btn-back-container"><button class="btn-back" onclick="showSection('home')">← Salir al Menú Principal</button></div>
+            <div class="ticket-box">
+                <h2>NEXUS MARKET S.A.</h2>
+                <p>Centro Comercial Premium Tech<br>Línea de Ventas de Alta Gama</p>
+                <div class="ticket-divider"></div>
+                <div class="ticket-row"><span>Folio Operación:</span><span id="ticket-folio">NEX-98312</span></div>
+                <div class="ticket-row"><span>Fecha:</span><span id="ticket-date">25/06/2026</span></div>
+                <div class="ticket-row"><span>Cliente:</span><span id="ticket-client">Invitado</span></div>
+                <div class="ticket-divider"></div>
+                <div id="ticket-products-list"></div>
+                <div class="ticket-divider"></div>
+                <div class="ticket-total"><span>TOTAL:</span><span id="ticket-total-val">$0.00</span></div>
+                <div class="ticket-divider"></div>
+                <p style="text-align: center; font-size:11px;">¡Gracias por su preferencia!<br>Conserve este ticket para hacer válida su garantía oficial.</p>
+            </div>
+            <div style="text-align: center; margin-top:25px;">
+                <button class="btn-submit" onclick="window.print()" style="max-width:200px; background:#fff; color:#000; border:1px solid #000;">🖨️ Imprimir Recibo</button>
+            </div>
+        </div>
+
+        <div id="sec-admin" class="hidden">
+            <div class="admin-grid">
+                <div>
+                    <div class="form-box" style="margin:0; max-width:100%;">
+                        <h2>Nuevo Producto</h2>
+                        <form onsubmit="crearProductoAdmin(event)">
+                            <div class="form-group"><label>Nombre del Producto</label><input type="text" id="adm-name" required placeholder="Ej. iPhone 16 Pro"></div>
+                            <div class="form-group">
+                                <label>Categoría del Apartado</label>
+                                <select id="adm-cat"><option value="telefonos">Teléfonos</option><option value="audifonos">Audífonos</option><option value="perfumes">Perfumes</option><option value="laptops">Laptops</option></select>
+                            </div>
+                            <div class="form-group"><label>Precio Público ($)</label><input type="number" id="adm-price" required></div>
+                            <div class="form-group"><label>URL de Imagen</label><input type="url" id="adm-img" required></div>
+                            <div class="form-group"><label>Marca Corporativa</label><input type="text" id="adm-brand" required></div>
+                            <div class="form-group"><label>SKU</label><input type="text" id="adm-sku" required></div>
+                            <div class="form-group"><label>Peso/Contenido</label><input type="text" id="adm-weight" required></div>
+                            <div class="form-group"><label>Garantía</label><input type="text" id="adm-warranty" required></div>
+                            <div class="form-group"><label>Descripción Detallada</label><textarea id="adm-desc" required></textarea></div>
+                            <button type="submit" class="btn-submit">Dar de Alta Producto</button>
+                        </form>
+                    </div>
+                </div>
+                <div>
+                    <div class="metrics-container">
+                        <div class="metric-card"><h3>Ingresos Globales</h3><p id="adm-meta-revenue">$0.00</p></div>
+                        <div class="metric-card"><h3>Órdenes Pagadas</h3><p id="adm-meta-orders">0</p></div>
+                    </div>
+                    <h2>Bitácora de Ventas del Sistema</h2><br>
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead><tr><th>Folio</th><th>Cliente</th><th>Monto Total</th><th>Estado</th></tr></thead>
+                            <tbody id="admin-sales-log"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // 28 PRODUCTOS TOTALMENTE REALES CON IMÁGENES ÚNICAS (7 POR APARTADO)
+        const BASE_PRODUCTS = [
+            // Teléfonos (1-7)
+            { id: 1, cat: "telefonos", nombre: "Apple iPhone 15 Pro Max", precio: 25999, img: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=500", desc: "Titanio espacial, chip A17 Pro.", marca: "Apple", sku: "AP-IP15PM", peso: "221g", garantia: "1 Año" },
+            { id: 2, cat: "telefonos", nombre: "Samsung Galaxy S24 Ultra", precio: 24499, img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500", desc: "Galaxy AI y cámara de 200 MP.", marca: "Samsung", sku: "SM-S24U", peso: "232g", garantia: "1 Año" },
+            { id: 3, cat: "telefonos", nombre: "Google Pixel 8 Pro", precio: 17500, img: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500", desc: "Fotografía computacional avanzada Tensor G3.", marca: "Google", sku: "GG-PIX8P", peso: "213g", garantia: "1 Año" },
+            { id: 4, cat: "telefonos", nombre: "Xiaomi 14 Ultra", precio: 19999, img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500", desc: "Lente óptico Leica de 1 pulgada.", marca: "Xiaomi", sku: "XI-14U", peso: "220g", garantia: "1 Año" },
+            { id: 5, cat: "telefonos", nombre: "OnePlus 12 Pro", precio: 15499, img: "https://images.unsplash.com/photo-1565630916779-e303be97b6f5?w=500", desc: "Pantalla fluida 2K y carga de 100W.", marca: "OnePlus", sku: "OP-12", peso: "220g", garantia: "1 Año" },
+            { id: 6, cat: "telefonos", nombre: "Motorola Edge 50 Ultra", precio: 16999, img: "https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=500", desc: "Acabado en cuero vegano premium.", marca: "Motorola", sku: "MOT-E50", peso: "197g", garantia: "1 Año" },
+            { id: 7, cat: "telefonos", nombre: "Asus ROG Phone 8", precio: 21999, img: "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=500", desc: "El teléfono gamer definitivo, gatillos táctiles.", marca: "Asus", sku: "AS-ROG8", peso: "225g", garantia: "1 Año" },
+
+            // Audífonos (8-14)
+            { id: 8, cat: "audifonos", nombre: "Sony WH-1000XM5 ANC", precio: 6800, img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500", desc: "Cancelación de ruido líder en la industria.", marca: "Sony", sku: "SN-XM5", peso: "250g", garantia: "1 Año" },
+            { id: 9, cat: "audifonos", nombre: "Apple AirPods Max", precio: 11999, img: "https://images.unsplash.com/photo-1613040809024-b4ef7ba99bc3?w=500", desc: "Diseño elegante de aluminio y audio espacial.", marca: "Apple", sku: "AP-APMAX", peso: "384g", garantia: "1 Año" },
+            { id: 10, cat: "audifonos", nombre: "Bose QuietComfort Ultra", precio: 7499, img: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=500", desc: "Comodidad legendaria y audio inmersivo.", marca: "Bose", sku: "BS-QCULTRA", peso: "252g", garantia: "1 Año" },
+            { id: 11, cat: "audifonos", nombre: "Sennheiser Momentum 4", precio: 5999, img: "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=500", desc: "Sonido audiófilo y 60 horas de batería.", marca: "Sennheiser", sku: "SEN-M4", peso: "293g", garantia: "2 Años" },
+            { id: 12, cat: "audifonos", nombre: "Beats Studio Pro", precio: 4999, img: "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=500", desc: "Bajos potentes y total integración iOS/Android.", marca: "Beats", sku: "BT-SPRO", peso: "260g", garantia: "1 Año" },
+            { id: 13, cat: "audifonos", nombre: "JBL Tour One M2", precio: 3800, img: "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?w=500", desc: "Cancelación adaptativa, sonido JBL Pro.", marca: "JBL", sku: "JBL-TO2", peso: "268g", garantia: "1 Año" },
+            { id: 14, cat: "audifonos", nombre: "Marshall Monitor II A.N.C.", precio: 6200, img: "https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?w=500", desc: "Diseño clásico de rock con cancelación activa.", marca: "Marshall", sku: "MS-MON2", peso: "320g", garantia: "1 Año" },
+
+            // Perfumes (15-21)
+            { id: 15, cat: "perfumes", nombre: "Bleu de Chanel EDP", precio: 3200, img: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=500", desc: "Aroma sofisticado e intensamente amaderado.", marca: "Chanel", sku: "CH-BLEU", peso: "100ml", garantia: "Original" },
+            { id: 16, cat: "perfumes", nombre: "Dior Sauvage Elixir", precio: 3950, img: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=500", desc: "Especias finas y lavanda licorosa potente.", marca: "Dior", sku: "DR-SAUV", peso: "60ml", garantia: "Original" },
+            { id: 17, cat: "perfumes", nombre: "Creed Aventus Fragrance", precio: 7800, img: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=500", desc: "Notas de piña real y secado ahumado distinguido.", marca: "Creed", sku: "CR-AVENTUS", peso: "100ml", garantia: "Original" },
+            { id: 18, cat: "perfumes", nombre: "Versace Eros Flame", precio: 2100, img: "https://images.unsplash.com/photo-1547887537-6158d64c35b3?w=500", desc: "Cítricos italianos mezclados con pimienta negra.", marca: "Versace", sku: "VS-EROS", peso: "100ml", garantia: "Original" },
+            { id: 19, cat: "perfumes", nombre: "Acqua Di Gio Profondo", precio: 2650, img: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=500", desc: "Fragancia marina, fresca y sumamente masculina.", marca: "Armani", sku: "AR-ADG", peso: "125ml", garantia: "Original" },
+            { id: 20, cat: "perfumes", nombre: "Tom Ford Noir Extreme", precio: 3900, img: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=500", desc: "Ámbar oriental con toques de vainilla de lujo.", marca: "Tom Ford", sku: "TF-NOIR", peso: "100ml", garantia: "Original" },
+            { id: 21, cat: "perfumes", nombre: "YSL Myself Eau de Parfum", precio: 2800, img: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=500", desc: "Aroma moderno floral y amaderado fresco.", marca: "YSL", sku: "YSL-MY", peso: "100ml", garantia: "Original" },
+
+            // Laptops (22-28)
+            { id: 22, cat: "laptops", nombre: "MacBook Pro 16 M3 Max", precio: 64999, img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500", desc: "Pantalla Liquid Retina XDR impecable.", marca: "Apple", sku: "AP-MBP16", peso: "2.1kg", garantia: "1 Año" },
+            { id: 23, cat: "laptops", nombre: "ASUS ROG Zephyrus G14", precio: 32999, img: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500", desc: "Pantalla OLED Gamer, RTX 4070 integrada.", marca: "ASUS", sku: "AS-ROG14", peso: "1.5kg", garantia: "1 Año" },
+            { id: 24, cat: "laptops", nombre: "Dell XPS 15 Touch", precio: 28500, img: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=500", desc: "Chasis de aluminio y pantalla 3.5K.", marca: "Dell", sku: "DEL-XPS15", peso: "1.8kg", garantia: "1 Año" },
+            { id: 25, cat: "laptops", nombre: "Lenovo Legion Slim 5", precio: 24500, img: "https://images.unsplash.com/photo-1625948515291-69613efd103f?w=500", desc: "Rendimiento óptimo Ryzen 7 y RTX 4060.", marca: "Lenovo", sku: "LE-LEG5", peso: "2.3kg", garantia: "1 Año" },
+            { id: 26, cat: "laptops", nombre: "HP Spectre x360 Convertible", precio: 26999, img: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=500", desc: "Laptop 2 en 1 premium, pantalla táctil 4K.", marca: "HP", sku: "HP-SPEC", peso: "1.4kg", garantia: "1 Año" },
+            { id: 27, cat: "laptops", nombre: "Razer Blade 15", precio: 41999, img: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=500", desc: "Cuerpo de aluminio CNC, tasa de refresco a 240Hz.", marca: "Razer", sku: "RZ-BLADE", peso: "2.0kg", garantia: "1 Año" },
+            { id: 28, cat: "laptops", nombre: "Acer Predator Helios 16", precio: 29999, img: "https://images.unsplash.com/photo-1592434134753-a70baf7979d5?w=500", desc: "Procesador Intel i9 de alto rendimiento extremo.", marca: "Acer", sku: "AC-PRED", peso: "2.6kg", garantia: "1 Año" }
+        ];
+
+        // PERSISTENCIA LOCAL INTERNA MIENTRAS CONECTAS TU BASE DE DATOS
+        let productos = JSON.parse(localStorage.getItem('nexus_products')) || BASE_PRODUCTS;
+        let ventasLog = JSON.parse(localStorage.getItem('nexus_sales')) || [];
+        let ingresosGlobales = parseFloat(localStorage.getItem('nexus_revenue')) || 0;
+        let contadorOrdenes = parseInt(localStorage.getItem('nexus_orders')) || 0;
+
+        let carrito = [];
+        let usuarioLogueado = null;
+
+        function guardarDatosLocal() {
+            localStorage.setItem('nexus_products', JSON.stringify(productos));
+            localStorage.setItem('nexus_sales', JSON.stringify(ventasLog));
+            localStorage.setItem('nexus_revenue', ingresosGlobales);
+            localStorage.setItem('nexus_orders', contadorOrdenes);
+        }
+
+        function cargarTienda(productosAMostrar = productos) {
+            ['telefonos', 'audifonos', 'perfumes', 'laptops'].forEach(cat => {
+                const g = document.getElementById(`grid-${cat}`);
+                if(g) g.innerHTML = "";
+            });
+
+            productosAMostrar.forEach(prod => {
+                const grid = document.getElementById(`grid-${prod.cat}`);
+                if (grid) {
+                    grid.innerHTML += `
+                        <div class="product-card">
+                            <div>
+                                <div class="product-img-box" onclick="verDetalle(${prod.id})">
+                                    <img src="${prod.img}" alt="${prod.nombre}">
+                                </div>
+                                <h4>${prod.nombre}</h4>
+                                <p class="product-desc-short">${prod.desc}</p>
+                            </div>
+                            <div>
+                                <div class="price">$${prod.precio.toLocaleString('es-MX')}</div>
+                                <button class="btn-add" onclick="agregarAlCarrito(${prod.id})">Agregar al Carrito</button>
+                            </div>
+                        </div>`;
+                }
+            });
+        }
+
+        function buscarProductos() {
+            const query = document.getElementById('input-busqueda').value.toLowerCase();
+            const filtrados = productos.filter(p => p.nombre.toLowerCase().includes(query) || p.marca.toLowerCase().includes(query));
+            cargarTienda(filtrados);
+        }
+
+        function showSection(section) {
+            const secciones = ['sec-home', 'sec-login', 'sec-register', 'sec-detail', 'sec-cart', 'sec-checkout', 'sec-receipt', 'sec-admin'];
+            secciones.forEach(s => document.getElementById(s).classList.add('hidden'));
+            document.getElementById(`sec-${section}`).classList.remove('hidden');
+            if (section === 'cart') actualizarCarrito();
+            if (section === 'admin') actualizarDashboardAdmin();
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function verDetalle(id) {
+            const prod = productos.find(p => p.id === id);
+            document.getElementById('detail-content').innerHTML = `
+                <div class="detail-img"><img src="${prod.img}"></div>
+                <div class="detail-info">
+                    <h2>${prod.nombre}</h2>
+                    <div class="detail-meta"><span>Marca: <strong>${prod.marca}</strong></span> | <span>SKU: <strong>${prod.sku}</strong></span></div>
+                    <div class="detail-price-box">
+                        <div class="detail-price">$${prod.precio.toLocaleString('es-MX')}.00</div>
+                    </div>
+                    <div class="tab-content"><p>${prod.desc}</p></div>
+                    <button class="btn-add" style="margin-top:30px; background:var(--accent-green); color:#060814;" onclick="agregarAlCarrito(${prod.id})">Añadir a mi Orden</button>
+                </div>`;
+            showSection('detail');
+        }
+
+        function agregarAlCarrito(id) {
+            carrito.push(productos.find(p => p.id === id));
+            document.getElementById('cart-count').innerText = carrito.length;
+            alert("Producto añadido.");
+        }
+
+        function eliminarDelCarrito(index) {
+            carrito.splice(index, 1);
+            document.getElementById('cart-count').innerText = carrito.length;
+            actualizarCarrito();
+        }
+
+        function actualizarCarrito() {
+            const list = document.getElementById('cart-items-list');
+            list.innerHTML = "";
+            let total = 0;
+            if(carrito.length === 0) {
+                list.innerHTML = "<p>Tu carrito está vacío.</p>";
+                document.getElementById('btn-proceder-pago').style.display = "none";
+            } else {
+                document.getElementById('btn-proceder-pago').style.display = "block";
+                carrito.forEach((item, index) => {
+                    total += item.precio;
+                    list.innerHTML += `
+                        <div class="cart-item">
+                            <div class="cart-item-info"><strong>${item.nombre}</strong></div>
+                            <div>$${item.precio} <button class="btn-remove" onclick="eliminarDelCarrito(${index})">Remover</button></div>
+                        </div>`;
+                });
+            }
+            document.getElementById('cart-total-price').innerText = `Total: $${total.toLocaleString('es-MX')}.00`;
+        }
+
+        function procederAlPago() {
+            let total = carrito.reduce((sum, item) => sum + item.precio, 0);
+            document.getElementById('checkout-total').innerText = `Total a Pagar: $${total.toLocaleString('es-MX')}.00`;
+            showSection('checkout');
+        }
+
+        function procesarPago(e) {
+            e.preventDefault();
+            let total = carrito.reduce((sum, item) => sum + item.precio, 0);
+            contadorOrdenes++;
+            ingresosGlobales += total;
+
+            let folio = "NEX-" + Math.floor(10000 + Math.random() * 90000);
+            let fecha = new Date().toLocaleDateString('es-MX');
+
+            ventasLog.push({ folio: folio, cliente: usuarioLogueado ? usuarioLogueado.name : 'Invitado General', total: total });
+            guardarDatosLocal(); 
+
+            document.getElementById('ticket-folio').innerText = folio;
+            document.getElementById('ticket-date').innerText = fecha;
+            document.getElementById('ticket-client').innerText = usuarioLogueado ? usuarioLogueado.name : 'Invitado General';
+            
+            const listTicket = document.getElementById('ticket-products-list');
+            listTicket.innerHTML = "";
+            carrito.forEach(item => {
+                listTicket.innerHTML += `<div class="ticket-row"><span>* ${item.nombre}</span><span>$${item.precio}</span></div>`;
+            });
+            document.getElementById('ticket-total-val').innerText = `$${total.toLocaleString('es-MX')}.00`;
+
+            carrito = [];
+            document.getElementById('cart-count').innerText = 0;
+            alert("¡Pago Procesado con Éxito!");
+            showSection('receipt');
+        }
+
+        function actualizarDashboardAdmin() {
+            document.getElementById('adm-meta-revenue').innerText = `$${ingresosGlobales.toLocaleString('es-MX')}.00`;
+            document.getElementById('adm-meta-orders').innerText = contadorOrdenes;
+
+            const logTable = document.getElementById('admin-sales-log');
+            logTable.innerHTML = "";
+            if(ventasLog.length === 0) {
+                logTable.innerHTML = `<tr><td colspan="4" style="text-align:center;">Sin transacciones históricas</td></tr>`;
+            } else {
+                ventasLog.forEach(v => {
+                    logTable.innerHTML += `<tr><td>${v.folio}</td><td>${v.cliente}</td><td>$${v.total.toLocaleString('es-MX')}</td><td style="color:var(--accent-green)">Pagado</td></tr>`;
+                });
+            }
+        }
+
+        function procesarLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            if(email === 'admin@nexus.com') {
+                usuarioLogueado = { name: "Admin Máster", email: email, role: "admin" };
+                document.querySelectorAll('.id-admin').forEach(el => el.classList.remove('hidden'));
+            } else {
+                usuarioLogueado = { name: email.split('@')[0], email: email, role: "user" };
+            }
+            actualizarInterfazUsuario();
+            showSection('home');
+        }
+
+        function procesarRegistro(e) {
+            e.preventDefault();
+            usuarioLogueado = { name: document.getElementById('reg-name').value, email: document.getElementById('reg-email').value, role: "user" };
+            actualizarInterfazUsuario();
+            showSection('home');
+        }
+
+        function cerrarSesion() {
+            usuarioLogueado = null;
+            document.querySelectorAll('.id-admin').forEach(el => el.classList.add('hidden'));
+            actualizarInterfazUsuario();
+            showSection('home');
+        }
+
+        function actualizarInterfazUsuario() {
+            if(usuarioLogueado) {
+                document.getElementById('user-name-tag').innerText = usuarioLogueado.name;
+                document.getElementById('user-display').classList.remove('hidden');
+                document.getElementById('nav-btn-login').classList.add('hidden');
+                document.getElementById('nav-btn-logout').classList.remove('hidden');
+            } else {
+                document.getElementById('user-display').classList.add('hidden');
+                document.getElementById('nav-btn-login').classList.remove('hidden');
+                document.getElementById('nav-btn-logout').classList.add('hidden');
+            }
+        }
+
+        function crearProductoAdmin(e) {
+            e.preventDefault();
+            const nuevo = {
+                id: productos.length + 1,
+                cat: document.getElementById('adm-cat').value,
+                nombre: document.getElementById('adm-name').value,
+                precio: parseFloat(document.getElementById('adm-price').value),
+                img: document.getElementById('adm-img').value,
+                marca: document.getElementById('adm-brand').value,
+                sku: document.getElementById('adm-sku').value,
+                peso: document.getElementById('adm-weight').value,
+                garantia: document.getElementById('adm-warranty').value,
+                desc: document.getElementById('adm-desc').value
+            };
+            productos.push(nuevo);
+            guardarDatosLocal(); 
+            alert("Producto guardado.");
+            cargarTienda();
+            showSection('home');
+            e.target.reset();
+        }
+
+        window.onload = function() {
+            cargarTienda();
+        };
+    </script>
+</body>
+</html>
